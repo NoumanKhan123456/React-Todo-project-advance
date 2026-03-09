@@ -1,0 +1,357 @@
+/* Todo.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap');
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.root {
+    min-height: 100vh;
+    width: 700px;
+    background: #6286b8;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 48px 24px 80px;
+    font-family: 'DM Mono', monospace;
+    margin-left: 200px;
+}
+
+.wrapper {
+    width: 100%;
+    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ...rest of your CSS here... */
+
+/* DATE/TIME CARD */
+.datetime-card {
+    background: #30343c;
+    border: 1px solid #2e2a24;
+    border-radius: 2px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    animation: fadeDown 0.4s ease both;
+}
+
+.datetime-date {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 26px;
+    color: #dfd5bf;
+    line-height: 1;
+}
+
+.datetime-right {
+    text-align: right;
+}
+
+.datetime-time {
+    font-size: 22px;
+    font-weight: 500;
+    color: #c8955a;
+    letter-spacing: 0.04em;
+    line-height: 1;
+}
+
+.datetime-day {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #5a5448;
+    margin-top: 5px;
+}
+
+/* TODO CARD */
+.todo-card {
+    background: #0a0a0a;
+    border: 1px solid #2e2a24;
+    border-radius: 2px;
+    padding: 28px 24px 24px;
+    height: 450px;
+    animation: fadeDown 0.4s 0.08s ease both;
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.todo-header {
+    margin-bottom: 24px;
+}
+
+.todo-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #aca495;
+    margin-bottom: 10px;
+    margin-right: 10px;
+
+
+}
+
+.todo-title {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 50px;
+    color: #f2a407;
+    line-height: 1;
+}
+
+/* FORM */
+.todo-form {
+    display: flex;
+    border: 1px solid #238bd6;
+    box-shadow: 8px 6px 5px 5px;
+    margin-bottom: 28px;
+    transition: border-color 0.2s;
+}
+
+.todo-form:focus-within {
+    border-color: #c8955a;
+}
+
+.todo-input {
+    flex: 1;
+    padding: 12px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #936509;
+}
+
+.todo-input::placeholder {
+    color: #80786d;
+    font-size: 20px;
+}
+
+.todo-add-btn {
+    padding: 12px 18px;
+    background: #0553e2;
+    color: #0f0e0c;
+    border: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s;
+    flex-shrink: 0;
+}
+
+.todo-add-btn:hover {
+    background: #d9a96e;
+}
+
+/* LIST */
+.todo-list {
+    list-style: none;
+}
+
+.todo-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #f25507;
+    animation: slideIn 0.22s ease both;
+}
+
+.todo-item:last-child {
+    border-bottom: none;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* CHECKBOX */
+.checkbox {
+    width: 18px;
+    height: 18px;
+    border: 1.8px solid #3e3830;
+    flex-shrink: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    transition: border-color 0.15s, background 0.15s;
+    background: transparent;
+}
+
+.checkbox:hover {
+    border-color: #c8955a;
+}
+
+.checkbox.checked {
+    background: #0596d4;
+    border-color: #efe5d9;
+}
+
+.checkmark {
+    display: none;
+    width: 8px;
+    height: 12px;
+    border: 1.5px solid #f1e4ca;
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg) translateY(-1px);
+}
+
+.checkbox.checked .checkmark {
+    display: block;
+}
+
+/* TEXT */
+.todo-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.todo-text {
+    font-size: 18px;
+    color: #c8bfb0;
+    line-height: 1.5;
+    word-break: break-word;
+    transition: color 0.2s;
+}
+
+.todo-text.done {
+    color: #3e3830;
+    text-decoration: line-through;
+}
+
+.edit-input {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: #efdcb6;
+    background: #65614c;
+    border: 1px solid #dfcbb8;
+    box-shadow: yellow;
+    outline: none;
+    padding: 4px 8px;
+    width: 100%;
+    line-height: 1.5;
+}
+
+/* ACTIONS */
+.todo-actions {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 3px 6px;
+    font-size: 13px;
+    line-height: 1;
+    transition: color 0.15s;
+    font-family: 'DM Mono', monospace;
+}
+
+.edit-btn {
+    color: #f64a05;
+}
+
+.edit-btn:hover:not(:disabled) {
+    color: #c8955a;
+}
+
+.edit-btn:disabled {
+    opacity: 0.2;
+    cursor: default;
+}
+
+.save-btn {
+    color: #5703ab;
+}
+
+.save-btn:hover {
+    color: #6abf6a;
+}
+
+.cancel-btn {
+    color: #f30202;
+}
+
+.cancel-btn:hover {
+    color: #bf7a6a;
+}
+
+.delete-btn {
+    color: #5a5448;
+}
+
+.delete-btn:hover {
+    color: #bf5a5a;
+}
+
+/* EMPTY */
+.todo-empty {
+    text-align: center;
+    padding: 36px 0;
+    color: #0698d1;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+}
+
+/* FOOTER */
+.todo-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #d27905;
+    letter-spacing: 0.1em;
+}
+
+.clear-btn {
+    background: none;
+    border: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: #e91c06;
+    cursor: pointer;
+    transition: color 0.15s;
+    text-transform: uppercase;
+}
+
+.clear-btn:hover {
+    color: #bf5a5a;
+}
